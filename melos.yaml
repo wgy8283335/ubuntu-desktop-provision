@@ -1,8 +1,15 @@
 name: ubuntu_desktop_provision
 
 packages:
-  - packages/**
-
+  - packages/provd_client
+  - packages/subiquity_client
+  - packages/subiquity_test
+  - packages/ubuntu_bootstrap
+  - packages/ubuntu_init
+  - packages/ubuntu_provision
+  - packages/ubuntu_provision_test
+  - packages/ubuntu_utils
+  - packages/ubuntu_wizard
 command:
   bootstrap:
     enforceLockfile: true
@@ -47,7 +54,7 @@ command:
       ubuntu_widgets: ^0.5.5
       udev: ^0.0.3
       upower: ^0.7.0
-      url_launcher: ^6.2.5
+      #url_launcher: ^6.2.5
       wizard_router: ^1.2.0
       xdg_directories: ^1.0.4
       xdg_locale: ^0.0.1
@@ -66,8 +73,12 @@ command:
       test: any
       ubuntu_lints: ^0.3.0
       ubuntu_test: ^0.1.0-beta.8
-      url_launcher_platform_interface: ^2.3.2
+      #url_launcher_platform_interface: ^2.3.2
       yaru_test: ^0.1.6
+    dependency_overrides:
+      url_launcher: ^6.2.5
+      url_launcher_platform_interface: ^2.3.2
+      #url_launcher_linux: 3.0.0
 
 scripts:
   # collect coverage information for all packages
